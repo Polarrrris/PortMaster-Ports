@@ -32,4 +32,9 @@ are. An update replaces `re3.ini` or `reVC.ini`, the settings files.
 list PortMaster downloads; a GitHub Action runs it every day and makes a release here when something changed. The ports
 themselves are downloaded from their own repositories.
 
+New versions of San Andreas are built automatically: its repository calls `.github/workflows/build-port.yml` here every
+day. When the game or librw-vulkan has changed, that builds the port and makes a **pre-release** in the port's repository
+(`tools/prerelease.py`). The list leaves pre-releases out. Once one was played on a handheld, edit the release and untick
+"Set as a pre-release"; the next daily run offers it to everyone.
+
 The games belong to Rockstar Games and Take-Two Interactive. This project is not affiliated with or endorsed by them.
