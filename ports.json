@@ -13,5 +13,9 @@
     },
     "gtalcs.zip": {
         "repo": "Polarrrris/reLCS-PortMaster"
+    },
+    "gtavcs.zip": {
+        "repo": "Polarrrris/reVCS-PortMaster",
+        "attr": {"reqs": ["vulkan"], "min_glibc": "2.38"}
     }
 }
