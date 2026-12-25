@@ -7,15 +7,18 @@
 #   DISC_TO     the folder they go to
 #   DISC_LAST   what is put there last: while it's missing, the game isn't complete
 #   disc_make IMAGE FOLDER   a function that makes the files in a new folder
+# and, where there is no PortMaster,
+#   DISC_WHERE  how the messages call this folder
+#   disc_say MESSAGE [SECONDS] [PERCENT]   a function that shows a message. SECONDS: only so long, the import is over
 # and calls disc_import. It returns 0 when the files are there. Otherwise it has shown why not.
 
-disc_say() { # MESSAGE [SECONDS]
+declare -F disc_say > /dev/null || disc_say() {
   pm_message "$1"
   [ -z "$2" ] || sleep "$2"
 }
 
 disc_import() {
-  local port="ports/$(basename "$GAMEDIR")" new="$GAMEDIR/unfinished" iso="" id="" other="" file free pid made percent shown=0
+  local port="${DISC_WHERE:-ports/$(basename "$GAMEDIR")}" new="$GAMEDIR/unfinished" iso="" id="" other="" file free pid made percent shown=0
   chmod +x "$GAMEDIR/ps2disc" "$GAMEDIR/ps2import" 2>/dev/null
 
   # Any name will do: the disc says itself which one it is
@@ -48,7 +51,7 @@ disc_import() {
   fi
 
   echo "$iso: $id"
-  disc_say "Preparing the game from your disc. This is done once and takes some minutes. Please don't switch off."
+  disc_say "Preparing the game from your disc. This is done once and takes some minutes. Please don't switch off." "" 0
   disc_make "$iso" "$new" > "$GAMEDIR/import.txt" 2>&1 &
   pid=$!
   while kill -0 $pid 2>/dev/null; do
@@ -57,7 +60,7 @@ disc_import() {
     percent=$((${made:-0} * 100 / DISC_MB))
     if [ $percent -ge $((shown + 5)) ] && [ $percent -lt 100 ]; then
       shown=$percent
-      disc_say "Preparing the game from your disc: $percent %. Please don't switch off."
+      disc_say "Preparing the game from your disc: $percent %. Please don't switch off." "" $percent
     fi
   done
   if wait $pid && "$GAMEDIR/ps2disc" put "$new" "$DISC_TO" "$DISC_LAST" >> "$GAMEDIR/import.txt" 2>&1; then
