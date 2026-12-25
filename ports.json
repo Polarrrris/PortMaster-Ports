@@ -11,8 +11,13 @@
         "repo": "Polarrrris/re3-PortMaster",
         "attr": {"title": "Grand Theft Auto 3 (Vulkan)"}
     },
+    "relcs.zip": {
+        "repo": "Polarrrris/reLCS-PortMaster",
+        "attr": {"reqs": ["vulkan"], "min_glibc": "2.38"}
+    },
     "gtalcs.zip": {
-        "repo": "Polarrrris/reLCS-PortMaster"
+        "repo": "Polarrrris/reLCS-Legacy-PortMaster",
+        "attr": {"title": "Grand Theft Auto Liberty City Stories (reLCS Legacy)"}
     },
     "gtavcs.zip": {
         "repo": "Polarrrris/reVCS-PortMaster",

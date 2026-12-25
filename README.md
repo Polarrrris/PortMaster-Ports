@@ -9,8 +9,9 @@ these ports in their own repositories, not to PortMaster.
 | [GTA San Andreas](https://github.com/Polarrrris/reSA-PortMaster) (reSA) | PC, version 1.0 | Vulkan 1.3, glibc 2.38 |
 | [GTA Vice City](https://github.com/Polarrrris/reVC-PortMaster) (reVC) | PC, classic version | Vulkan, or OpenGL ES |
 | [GTA III](https://github.com/Polarrrris/re3-PortMaster) (re3) | PC, classic version | Vulkan, or OpenGL ES |
-| [GTA Liberty City Stories](https://github.com/Polarrrris/reLCS-PortMaster) (reLCS) | PS2, converted on a PC | Vulkan, or OpenGL ES |
+| [GTA Liberty City Stories](https://github.com/Polarrrris/reLCS-PortMaster) (reLCS) | PS2, American version | Vulkan, glibc 2.38 |
 | [GTA Vice City Stories](https://github.com/Polarrrris/reVCS-PortMaster) (reVCS) | PS2, American version | Vulkan, glibc 2.38 |
+| [GTA Liberty City Stories, older version](https://github.com/Polarrrris/reLCS-Legacy-PortMaster) (reLCS Legacy) | PS2, converted on a PC | Vulkan, or OpenGL ES |
 
 No game files are included. Each port's page says which ones to copy and where. The ports are for aarch64 and are
 played on the R36S (dArkOS); other devices are untested.
