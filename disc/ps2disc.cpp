@@ -15,6 +15,9 @@
 #include <vector>
 #include <strings.h>
 #include <unistd.h>
+#ifdef _WIN32
+static void sync() {}
+#endif
 #include "image.h"
 
 namespace fs = std::filesystem;
@@ -101,7 +104,7 @@ extract(Disc &disc, const fs::path &out, char **skip, int numSkip)
 		if(!wanted) continue;
 		fs::path to = out/f.path;
 		fs::create_directories(to.parent_path());
-		FILE *o = fopen(to.c_str(), "wb");
+		FILE *o = fopen(to.string().c_str(), "wb");
 		if(o == nullptr) fail("can't write " + to.string());
 		setvbuf(o, nullptr, _IONBF, 0);
 		bool good = true;

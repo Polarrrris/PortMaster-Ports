@@ -41,7 +41,7 @@ class DiscFile
 		unsigned threads = std::max(1u, std::min(std::thread::hardware_concurrency(), 4u));
 		for(unsigned i = 0; i < threads; i++){
 			chd_file *c;
-			if(chd_open(p.c_str(), CHD_OPEN_READ, nullptr, &c) != CHDERR_NONE) return false;
+			if(chd_open(p.string().c_str(), CHD_OPEN_READ, nullptr, &c) != CHDERR_NONE) return false;
 			chd.push_back(c);
 		}
 		const chd_header *h = chd_get_header(chd[0]);
