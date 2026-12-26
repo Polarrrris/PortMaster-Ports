@@ -1,8 +1,8 @@
 name: build port
 
-# Builds a port from the newest source and makes a pre-release of it in the port's repository. Called by the ports'
-# own workflows. The list of this source (release.yaml) only takes full releases, so a build reaches players once
-# someone has played it on a handheld and unticked "pre-release".
+# Builds a port from the newest source and puts it into the test version (pre-release "nightly") of the port's repository.
+# Called by the ports' own workflows. The list of this source (release.yaml) only takes full releases, so a build reaches
+# players once publish-port.yml, started by hand, has made a full release of it.
 on:
   workflow_call:
     inputs:
